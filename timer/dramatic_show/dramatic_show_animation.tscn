@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://o5v4slb23uvn"]
+
+[ext_resource type="Script" uid="uid://d4kp8w5gthi1v" path="res://timer/dramatic_show/dramatic_show_animation.gd" id="1_rq1l5"]
+
+[sub_resource type="Gradient" id="Gradient_rq1l5"]
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_msfbu"]
+gradient = SubResource("Gradient_rq1l5")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p1yxy"]
+texture = SubResource("GradientTexture2D_msfbu")
+
+[sub_resource type="Theme" id="Theme_p1yxy"]
+Label/font_sizes/font_size = 64
+Panel/styles/panel = SubResource("StyleBoxTexture_p1yxy")
+
+[sub_resource type="Animation" id="Animation_b8vby"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../..:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_61b4j"]
+resource_name = "show"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.5),
+"transitions": PackedFloat32Array(1, 0.5, 2),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(0.4, 0.4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../..:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.5),
+"transitions": PackedFloat32Array(1, 0.5, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hkprn"]
+_data = {
+&"RESET": SubResource("Animation_b8vby"),
+&"show": SubResource("Animation_61b4j")
+}
+
+[node name="DramaticShowAnimation" type="Panel" unique_id=582664337 node_paths=PackedStringArray("player", "label")]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = SubResource("Theme_p1yxy")
+script = ExtResource("1_rq1l5")
+player = NodePath("CenterContainer/Label/AnimationPlayer")
+label = NodePath("CenterContainer/Label")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=948182138]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CenterContainer" unique_id=1825747801]
+layout_mode = 2
+offset_transform_enabled = true
+text = "1"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CenterContainer/Label" unique_id=789747283]
+libraries/ = SubResource("AnimationLibrary_hkprn")
+speed_scale = 1.5

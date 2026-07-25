@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://djpjiu5858w2a"]
+
+[ext_resource type="Script" uid="uid://bkplpl5rk53xl" path="res://menus/slider_selectable_button.gd" id="1_0uirt"]
+[ext_resource type="Script" uid="uid://dod776chhrkbl" path="res://menus/tab.gd" id="1_d8eyj"]
+[ext_resource type="Script" uid="uid://jl41iobnojhk" path="res://menus/sound_slider.gd" id="2_hjugb"]
+[ext_resource type="Script" uid="uid://th5iukqsb6sn" path="res://menus/difficulty_slider_button.gd" id="4_cyvjr"]
+[ext_resource type="Script" uid="uid://bg8v1ngrfnjsc" path="res://menus/difficulty_slider.gd" id="5_8754g"]
+[ext_resource type="Script" uid="uid://bf6108mo0m2pp" path="res://menus/exit_button.gd" id="6_8754g"]
+
+[sub_resource type="Theme" id="Theme_ybqm1"]
+
+[node name="Settings" type="VBoxContainer" unique_id=194092590]
+theme = SubResource("Theme_ybqm1")
+script = ExtResource("1_d8eyj")
+
+[node name="MasterSoundButton" type="Button" parent="." unique_id=1025740864 node_paths=PackedStringArray("slider")]
+layout_mode = 2
+text = "Master Sound"
+script = ExtResource("1_0uirt")
+slider = NodePath("../MasterSoundSlider")
+base_text = "Master Sound"
+metadata/_custom_type_script = "uid://bkplpl5rk53xl"
+
+[node name="MasterSoundSlider" type="HSlider" parent="." unique_id=1084219203]
+layout_mode = 2
+focus_mode = 0
+max_value = 150.0
+script = ExtResource("2_hjugb")
+bus = &"Master"
+
+[node name="MusicSoundButton" type="Button" parent="." unique_id=1290795532 node_paths=PackedStringArray("slider")]
+layout_mode = 2
+text = "Master Sound"
+script = ExtResource("1_0uirt")
+slider = NodePath("../MusicSoundSlider")
+base_text = "Music Sound"
+metadata/_custom_type_script = "uid://bkplpl5rk53xl"
+
+[node name="MusicSoundSlider" type="HSlider" parent="." unique_id=829743757]
+layout_mode = 2
+focus_mode = 0
+max_value = 150.0
+script = ExtResource("2_hjugb")
+bus = &"music"
+
+[node name="FxSoundButton" type="Button" parent="." unique_id=1266270268 node_paths=PackedStringArray("slider")]
+layout_mode = 2
+text = "Master Sound"
+script = ExtResource("1_0uirt")
+slider = NodePath("../FxSoundSlider")
+base_text = "Fx Sound"
+metadata/_custom_type_script = "uid://bkplpl5rk53xl"
+
+[node name="FxSoundSlider" type="HSlider" parent="." unique_id=556918050]
+layout_mode = 2
+focus_mode = 0
+max_value = 150.0
+script = ExtResource("2_hjugb")
+bus = &"fx"
+
+[node name="DifficultySliderButton" type="Button" parent="." unique_id=1009097136 node_paths=PackedStringArray("slider")]
+layout_mode = 2
+text = "Difficulty:"
+script = ExtResource("4_cyvjr")
+slider = NodePath("../HSlider")
+base_text = "Difficulty:"
+metadata/_custom_type_script = "uid://th5iukqsb6sn"
+
+[node name="HSlider" type="HSlider" parent="." unique_id=1177166593]
+layout_mode = 2
+script = ExtResource("5_8754g")
+
+[node name="Exit" type="Button" parent="." unique_id=1998179539 node_paths=PackedStringArray("tab")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../FxSoundButton")
+focus_neighbor_bottom = NodePath("../MasterSoundButton")
+text = "Exit"
+script = ExtResource("6_8754g")
+tab = NodePath("..")
+metadata/_custom_type_script = "uid://bf6108mo0m2pp"

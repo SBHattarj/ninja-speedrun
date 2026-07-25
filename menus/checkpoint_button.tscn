@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dxwnfaago7fql"]
+
+[ext_resource type="Script" uid="uid://b2lkkt7alh2h6" path="res://menus/checkpoint_button.gd" id="1_adwm4"]
+
+[node name="CheckpointButton" type="Button" unique_id=577258173]
+script = ExtResource("1_adwm4")
+metadata/_custom_type_script = "uid://b2lkkt7alh2h6"

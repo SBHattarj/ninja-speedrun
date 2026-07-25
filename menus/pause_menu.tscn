@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dr3ymtj70oriq"]
+
+[ext_resource type="Script" uid="uid://dod776chhrkbl" path="res://menus/tab.gd" id="1_s0u37"]
+[ext_resource type="Script" uid="uid://ct115t3jp56cd" path="res://menus/pause_exit_button.gd" id="2_0wv6w"]
+[ext_resource type="Script" uid="uid://b0vwjs3l7xkjv" path="res://menus/restart_button.gd" id="3_emjh3"]
+[ext_resource type="Script" uid="uid://dqb86vry21ngh" path="res://menus/change_menu.gd" id="3_qlf07"]
+[ext_resource type="Script" uid="uid://bf6108mo0m2pp" path="res://menus/exit_button.gd" id="4_qlf07"]
+[ext_resource type="PackedScene" uid="uid://djpjiu5858w2a" path="res://menus/settings.tscn" id="4_ybqm1"]
+[ext_resource type="PackedScene" uid="uid://cppplgg0h01uh" path="res://menus/Checkpoints.tscn" id="5_mtdpf"]
+
+[sub_resource type="Theme" id="Theme_p1yxy"]
+VBoxContainer/constants/separation = 10
+
+[node name="PauseMenu" type="VBoxContainer" unique_id=1662489810]
+theme = SubResource("Theme_p1yxy")
+script = ExtResource("1_s0u37")
+
+[node name="Resume" type="Button" parent="." unique_id=883203232]
+layout_mode = 2
+text = "Resume"
+script = ExtResource("2_0wv6w")
+metadata/_custom_type_script = "uid://ct115t3jp56cd"
+
+[node name="RestartButton" type="Button" parent="." unique_id=1883527246]
+layout_mode = 2
+text = "Restart"
+script = ExtResource("3_emjh3")
+dont_open_main_menu = true
+metadata/_custom_type_script = "uid://b0vwjs3l7xkjv"
+
+[node name="Settings" type="Button" parent="." unique_id=502251155 node_paths=PackedStringArray("tab")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Resume")
+focus_neighbor_bottom = NodePath("../Checkpoints")
+text = "Settings"
+script = ExtResource("3_qlf07")
+next_menu_path = "res://menus/settings.tscn"
+next_menu = ExtResource("4_ybqm1")
+tab = NodePath("..")
+metadata/_custom_type_script = "uid://dqb86vry21ngh"
+
+[node name="Checkpoints" type="Button" parent="." unique_id=727933848 node_paths=PackedStringArray("tab")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Settings")
+focus_neighbor_bottom = NodePath("../ExitButton")
+text = "Checkpoints"
+script = ExtResource("3_qlf07")
+next_menu_path = "res://menus/Checkpoints.tscn"
+next_menu = ExtResource("5_mtdpf")
+tab = NodePath("..")
+metadata/_custom_type_script = "uid://dqb86vry21ngh"
+
+[node name="RestartButton2" type="Button" parent="." unique_id=293414766]
+layout_mode = 2
+text = "Exit To Menu"
+script = ExtResource("3_emjh3")
+metadata/_custom_type_script = "uid://b0vwjs3l7xkjv"
+
+[node name="ExitButton" type="Button" parent="." unique_id=1319335281]
+layout_mode = 2
+text = "Exit"
+script = ExtResource("4_qlf07")
+metadata/_custom_type_script = "uid://bf6108mo0m2pp"
