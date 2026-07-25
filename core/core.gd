@@ -66,7 +66,7 @@ var binary_converter := BinaryConverter.new().add_part(
 		func(val): fx_sound = val
 	)
 ).add_part(
-	BinaryConverter.U8.new(
+	BinaryConverter.S8.new(
 		func(): return timer_buffer,
 		func(val): timer_buffer = val
 	)

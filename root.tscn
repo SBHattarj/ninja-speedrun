@@ -21,6 +21,8 @@
 [ext_resource type="AudioStream" uid="uid://ce45xdbgyvja3" path="res://music/gate_transition.wav" id="18_50g4q"]
 [ext_resource type="Script" uid="uid://bloxvgft44pwv" path="res://utils/random/range_resource.gd" id="19_3dlgs"]
 [ext_resource type="Script" uid="uid://t5v2bueqgk7j" path="res://menus/pause.gd" id="21_vte5o"]
+[ext_resource type="Texture2D" uid="uid://djmqb0njepa31" path="res://krita/tutorial_1.png" id="22_po8fv"]
+[ext_resource type="Texture2D" uid="uid://bbq7wbqloli2t" path="res://krita/tutorial2.png" id="23_ub8w1"]
 
 [sub_resource type="Resource" id="Resource_rhhsu"]
 script = ExtResource("4_28aoi")
@@ -624,10 +626,21 @@ grow_vertical = 2
 [node name="MainMenu" parent="CanvasLayer4/Panel/CenterContainer" unique_id=127241871 instance_placeholder="res://menus/main_menu.tscn"]
 layout_mode = 2
 keep_loaded = false
+metadata/_edit_pinned_properties_ = [&"keep_loaded"]
 
 [node name="Node2D" type="Node2D" parent="." unique_id=642526605]
 position = Vector2(1, 392)
 
 [node name="Node2D2" type="Node2D" parent="." unique_id=1317376563]
+
+[node name="Tutorial1" type="Sprite2D" parent="." unique_id=1375472222]
+position = Vector2(179, 225)
+scale = Vector2(2, 2)
+texture = ExtResource("22_po8fv")
+
+[node name="Tutorial2" type="Sprite2D" parent="." unique_id=1056851370]
+position = Vector2(3037, 176)
+scale = Vector2(2, 2)
+texture = ExtResource("23_ub8w1")
 
 [connection signal="time_changed" from="CountDownTimer" to="CanvasLayer/ShowTimer" method="_on_timer_change"]

@@ -36,6 +36,15 @@ class U8 extends Part:
 		bytes.encode_u8(offset, getter())
 	func _from_byte(bytes: PackedByteArray, offset: int) -> void:
 		setter(bytes.decode_u8(offset))
+class S8 extends Part:
+	const size = 1
+	func _init(getter: Callable, setter: Callable) -> void:
+		super(getter, setter)
+		length = size
+	func _to_bytes(bytes: PackedByteArray, offset: int):
+		bytes.encode_s8(offset, getter())
+	func _from_byte(bytes: PackedByteArray, offset: int) -> void:
+		setter(bytes.decode_s8(offset))
 class U16 extends Part:
 	const size = 2
 	func _init(getter: Callable, setter: Callable) -> void:
