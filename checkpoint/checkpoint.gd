@@ -32,7 +32,6 @@ func _on_body_entered(body: Node2D):
 	reached.emit()
 	play_audio()
 	Signals.checkpoint_reached_emit(timeout)
-	if timeout < 0: return
 	slide_wall()
 	
 

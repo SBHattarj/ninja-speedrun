@@ -10,6 +10,7 @@
 [sub_resource type="Theme" id="Theme_ybqm1"]
 
 [node name="Settings" type="VBoxContainer" unique_id=194092590]
+custom_minimum_size = Vector2(500, 0)
 theme = SubResource("Theme_ybqm1")
 script = ExtResource("1_d8eyj")
 

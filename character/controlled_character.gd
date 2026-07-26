@@ -4,7 +4,7 @@ class_name ControlledCharacter extends CharacterBody2D
 var controllers: CharacterControllerSet = CharacterControllerSet.new()
 
 @export
-var max_speed = 10000
+var max_speed: float = 10000
 @export
 var min_speed = 10
 

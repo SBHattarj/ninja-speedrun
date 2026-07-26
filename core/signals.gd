@@ -169,6 +169,7 @@ func get_timer(name: String, type: TimerType) -> Timer:
 	if timers.has(name): return timers[name]
 	var new_timer := Timer.new()
 	new_timer.wait_time = timer_times.get(type, default_timer_time)
+	new_timer.ignore_time_scale = true
 	add_child(new_timer)
 	timers[name] = new_timer
 	return new_timer

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://o5v4slb23uvn"]
 
+[ext_resource type="FontFile" uid="uid://ckksk6f6glm3e" path="res://font/PixelSDF.ttf" id="1_b8vby"]
 [ext_resource type="Script" uid="uid://d4kp8w5gthi1v" path="res://timer/dramatic_show/dramatic_show_animation.gd" id="1_rq1l5"]
 
 [sub_resource type="Gradient" id="Gradient_rq1l5"]
@@ -14,7 +15,11 @@ fill_from = Vector2(0.5, 0.5)
 texture = SubResource("GradientTexture2D_msfbu")
 
 [sub_resource type="Theme" id="Theme_p1yxy"]
-Label/font_sizes/font_size = 64
+Button/fonts/font = ExtResource("1_b8vby")
+Label/colors/font_color = Color(0.2784314, 1, 0.98039216, 1)
+Label/constants/outline_size = 4
+Label/font_sizes/font_size = 128
+Label/fonts/font = ExtResource("1_b8vby")
 Panel/styles/panel = SubResource("StyleBoxTexture_p1yxy")
 
 [sub_resource type="Animation" id="Animation_b8vby"]
@@ -80,7 +85,6 @@ _data = {
 
 [node name="DramaticShowAnimation" type="Panel" unique_id=582664337 node_paths=PackedStringArray("player", "label")]
 self_modulate = Color(1, 1, 1, 0)
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2

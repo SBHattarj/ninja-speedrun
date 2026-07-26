@@ -35,12 +35,13 @@ func get_sibling(interval := 1) -> SelectableButton:
 
 func _on_select_outer() -> void:
 	if not can_process(): return
-	print(button_pressed)
 	if not has_focus(): return
-	print(button_pressed)
 	if not button_pressed: return
-	Signals.play_audio("button_press", stream, randf_range(0.8, 1.2), 4)
+	play_press_button()
 	_on_select()
+
+func play_press_button():
+	Signals.play_audio("button_press", stream, randf_range(0.8, 1.2), 4)
 
 func _on_select() -> void:
 	pass

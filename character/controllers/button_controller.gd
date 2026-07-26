@@ -61,16 +61,19 @@ func set_button_controller_meta(character: ControlledCharacter) -> ButtonControl
 	
 	var meta := ButtonControllerMeta.new()
 	var cayotee_timer := Timer.new()
+	cayotee_timer.ignore_time_scale = true
 	cayotee_timer.wait_time = cayotee_time
 	cayotee_timer.one_shot = true
 	character.add_child(cayotee_timer)
 	meta.cayotee_timer = cayotee_timer
 	var jump_timer := Timer.new()
+	jump_timer.ignore_time_scale = true
 	jump_timer.wait_time = jump_time
 	jump_timer.one_shot = true
 	character.add_child(jump_timer)
 	meta.jump_timer = jump_timer
 	var jump_accept_timer = Timer.new()
+	jump_accept_timer.ignore_time_scale = true
 	jump_accept_timer.wait_time = jump_accept_time
 	jump_accept_timer.one_shot = true
 	character.add_child(jump_accept_timer)

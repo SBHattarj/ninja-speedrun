@@ -28,6 +28,8 @@ func _direction_button(direction: Signals.DirectionButtons) -> void:
 	if not has_focus(): return
 	match direction:
 		Signals.DirectionButtons.RIGHT:
+			play_press_button()
 			slider.value += step
 		Signals.DirectionButtons.LEFT:
+			play_press_button()
 			slider.value -= step

@@ -8,6 +8,8 @@ var push_speed := 40000.0
 var push_sound: AudioStream
 @export
 var push_sound_pitch_range: RangeResource
+@export
+var stun_time := 0.2
 
 var characters: ControlledCharacterSet = ControlledCharacterSet.new()
 
@@ -34,6 +36,7 @@ func _on_start_push():
 	await AsyncUtils.run_together(runners)
 	var timer = Signals.get_timer("CharacterPushBackController", -1)
 	timer.start()
+	timer.wait_time = stun_time
 	await timer.timeout
 	Signals.movement_unblock_emit(id)
 	Signals.global_id_generator.return_id(id)

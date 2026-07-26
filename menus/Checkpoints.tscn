@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://dalg7mswt4o35" path="res://menus/checkpoints.gd" id="1_m460t"]
 [ext_resource type="Script" uid="uid://bf6108mo0m2pp" path="res://menus/exit_button.gd" id="2_7fkqp"]
 
-[node name="Checkpoints" type="VBoxContainer" unique_id=1851981628 node_paths=PackedStringArray("no_checkpoint_label", "checkpoint_button_placeholder_node", "main_container")]
+[node name="Checkpoints" type="VBoxContainer" unique_id=1851981628 node_paths=PackedStringArray("no_checkpoint_label", "main_container")]
+custom_minimum_size = Vector2(0, 500)
 script = ExtResource("1_m460t")
 no_checkpoint_label = NodePath("Label")
-checkpoint_button_placeholder_node = NodePath("")
 main_container = NodePath("VBoxContainer")
 
 [node name="Label" type="Label" parent="." unique_id=825560471]

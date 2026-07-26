@@ -6,6 +6,8 @@ var interval := 2.0
 @export
 var starting_value := 10
 
+var is_timer_started := false
+
 signal time_changed(value: int)
 
 var timer: Timer = null:
@@ -13,7 +15,6 @@ var timer: Timer = null:
 		if timer != null: return timer
 		timer = Timer.new()
 		timer.wait_time = interval
-		timer.autostart = true
 		add_child(timer)
 		return timer
 
@@ -39,15 +40,17 @@ func on_movement_block():
 	value = starting_value+Core.timer_buffer*2
 
 func on_movement_unblock():
+	if not is_timer_started: return
 	timer.start()
 
 func on_timeout_changed(value_: int):
 	if value_ < 0:
 		timer.stop()
+		is_timer_started = false
 		return
+	is_timer_started = true
 	starting_value = value_
 	self.value = value_+Core.timer_buffer*2
-	time_changed.emit(value)
 	if movement_block_handler.is_blocked: return
 	timer.stop()
 	timer.start()

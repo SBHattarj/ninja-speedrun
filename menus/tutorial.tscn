@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://d1mxj5seq13tb"]
+
+[ext_resource type="Script" uid="uid://dod776chhrkbl" path="res://menus/tab.gd" id="1_5m1iv"]
+[ext_resource type="Script" uid="uid://cp4ekwpbccyab" path="res://menus/image_switcher_button.gd" id="1_sbxec"]
+[ext_resource type="Texture2D" uid="uid://bnykp76o5jcx5" path="res://krita/clokc_tutorial.png" id="2_74lpy"]
+[ext_resource type="Texture2D" uid="uid://djmqb0njepa31" path="res://krita/tutorial_1.png" id="3_ka7hq"]
+[ext_resource type="Texture2D" uid="uid://bbq7wbqloli2t" path="res://krita/tutorial2.png" id="4_5m1iv"]
+[ext_resource type="Script" uid="uid://bf6108mo0m2pp" path="res://menus/exit_button.gd" id="6_kac62"]
+
+[node name="Tutorial" type="VBoxContainer" unique_id=1340605353]
+script = ExtResource("1_5m1iv")
+
+[node name="ImageSwitcherButton" type="Button" parent="." unique_id=875916196 node_paths=PackedStringArray("target")]
+custom_minimum_size = Vector2(550, 0)
+layout_mode = 2
+text = "Tutorial: 1"
+script = ExtResource("1_sbxec")
+prefix = "Tutorial: "
+images = Array[Texture]([ExtResource("2_74lpy"), ExtResource("3_ka7hq"), ExtResource("4_5m1iv")])
+target = NodePath("../TextureRect")
+metadata/_custom_type_script = "uid://cp4ekwpbccyab"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1004471689]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_74lpy")
+expand_mode = 5
+
+[node name="ExitButton" type="Button" parent="." unique_id=1469693153 node_paths=PackedStringArray("tab")]
+layout_mode = 2
+text = "Exit"
+script = ExtResource("6_kac62")
+tab = NodePath("..")
+metadata/_custom_type_script = "uid://bf6108mo0m2pp"

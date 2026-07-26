@@ -168,14 +168,12 @@ func go_to_checkpoint(index: int):
 	checkpoints[index].go_to(player)
 
 func restart(dont_open_menu := false, teleport := false):
-	print(dont_open_menu)
 	if teleport:
 		wall.global_position = initial_wall_position.global_position
 		player.teleport(initial_player_position.global_position)
 		count_down.value = initial_count_down+Core.timer_buffer*2
 	if not dont_open_menu:
 		await Signals.unpausing_done
-		print("not here?")
 		get_tree().paused = true
 		menu.process_mode = Node.PROCESS_MODE_DISABLED
 		player.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -183,7 +181,6 @@ func restart(dont_open_menu := false, teleport := false):
 		main_menu.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 		main_menu.visible = true
 		return
-	print("??")
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	main_menu.process_mode = Node.PROCESS_MODE_DISABLED
 	menu.process_mode = Node.PROCESS_MODE_WHEN_PAUSED

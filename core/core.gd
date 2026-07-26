@@ -41,14 +41,14 @@ var fx_sound: float:
 		return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("fx"))
 	set(val):
 		AudioServer.set_bus_volume_linear(
-			AudioServer.get_bus_index("music"),
+			AudioServer.get_bus_index("fx"),
 			val
 		)
 		Signals.save_emit()
 var binary_converter := BinaryConverter.new().add_part(
 	BinaryConverter.U8.new(
-		func(): return reached,
-		func(val): reached = val 
+		func(): return reached-1,
+		func(val): reached = val+1 
 	)
 ).add_part(
 	BinaryConverter.Float.new(

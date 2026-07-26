@@ -56,13 +56,14 @@ func _physics_process(character: ControlledCharacter, delta: float) -> void:
 	if button_meta == null: return
 	if not meta.is_on_wall and character.is_on_wall_only():
 		meta.is_on_wall = true
+		button_meta.can_jump = false
 	if not button_meta.jump_accept_timer.is_stopped() and meta.is_on_wall:
 		button_meta.jump_accept_timer.stop()
 		button_meta.jump_accept_timer.timeout.emit()
 		jump(character)
 	if character.is_on_floor():
-		meta.vertical_speed_on_air = 0
 		meta.is_on_wall = false
+		meta.vertical_speed_on_air = character.velocity.x
 		return
 	
 	if meta.is_on_wall and not character.is_on_wall_only():

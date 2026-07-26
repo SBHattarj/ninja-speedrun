@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cppplgg0h01uh" path="res://menus/Checkpoints.tscn" id="4_hswy5"]
 [ext_resource type="Script" uid="uid://bf6108mo0m2pp" path="res://menus/exit_button.gd" id="5_vmd75"]
 [ext_resource type="Script" uid="uid://th5iukqsb6sn" path="res://menus/difficulty_slider_button.gd" id="6_hswy5"]
+[ext_resource type="PackedScene" uid="uid://d1mxj5seq13tb" path="res://menus/tutorial.tscn" id="6_vmd75"]
 [ext_resource type="Script" uid="uid://bg8v1ngrfnjsc" path="res://menus/difficulty_slider.gd" id="7_vmd75"]
 
 [node name="MainMenu" type="VBoxContainer" unique_id=127241871]
@@ -22,8 +23,8 @@ metadata/_custom_type_script = "uid://b0vwjs3l7xkjv"
 
 [node name="ChangeMenuButton" type="Button" parent="." unique_id=833931229 node_paths=PackedStringArray("tab")]
 layout_mode = 2
-focus_neighbor_top = NodePath(".")
-focus_neighbor_bottom = NodePath(".")
+focus_neighbor_top = NodePath("../RestartButton")
+focus_neighbor_bottom = NodePath("../ChangeMenuButton2")
 text = "Settings"
 script = ExtResource("2_a63lr")
 next_menu_path = "res://menus/settings.tscn"
@@ -34,11 +35,22 @@ metadata/_custom_type_script = "uid://dqb86vry21ngh"
 [node name="ChangeMenuButton2" type="Button" parent="." unique_id=1122167854 node_paths=PackedStringArray("tab")]
 layout_mode = 2
 focus_neighbor_top = NodePath("../ChangeMenuButton")
-focus_neighbor_bottom = NodePath("../ChangeMenuButton")
+focus_neighbor_bottom = NodePath("../DifficultySliderButton")
 text = "Checkpoints"
 script = ExtResource("2_a63lr")
 next_menu_path = "res://menus/Checkpoints.tscn"
 next_menu = ExtResource("4_hswy5")
+tab = NodePath("..")
+metadata/_custom_type_script = "uid://dqb86vry21ngh"
+
+[node name="ChangeMenuButton3" type="Button" parent="." unique_id=944113414 node_paths=PackedStringArray("tab")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ExitButton")
+focus_neighbor_bottom = NodePath("../RestartButton")
+text = "Tutorials"
+script = ExtResource("2_a63lr")
+next_menu_path = "res://menus/tutorial.tscn"
+next_menu = ExtResource("6_vmd75")
 tab = NodePath("..")
 metadata/_custom_type_script = "uid://dqb86vry21ngh"
 
